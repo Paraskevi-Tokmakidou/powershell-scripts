@@ -1,22 +1,22 @@
 # Enter the path where you want to search.
 $folderPath = ''
 
-# List the folder names, each in single quotes, separated by commas.
-# Example: 'docs', 'images', 'logs'
-$folderNames = ''
+# List files with extensions, folders with a trailing '/', each in single quotes, separated by commas.
+# Example: 'readme.txt', 'data.csv', 'images/'
+$fileNames = ''
 
 # What to search for: 'Z' for ZIP files, 'F' for folders.
-$mode = 'F'
+$mode = 'Z'
 
-# NOTE: The top level of the ZIP or folder must contain ONLY the
-# folders listed above, no fewer and no more. No loose files.
+# NOTE: The top level must contain ONLY the files and folders
+# listed above, no fewer and no more.
 
 if ($mode -notin 'Z', 'F') { throw "Set `$mode to 'Z' or 'F'." }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Add-Type -AssemblyName Microsoft.VisualBasic
 
-$expected = ($folderNames | ForEach-Object { "$_/" } | Sort-Object) -join '|'
+$expected = ($fileNames | Sort-Object) -join '|'
 
 if ($mode -eq 'Z') { $items = Get-ChildItem -LiteralPath $folderPath -Filter *.zip -File }
 else               { $items = Get-ChildItem -LiteralPath $folderPath -Directory }
