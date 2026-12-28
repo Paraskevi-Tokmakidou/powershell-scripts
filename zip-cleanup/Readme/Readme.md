@@ -1,10 +1,16 @@
 # zip-cleanup
 
-Finds ZIP files that contain only x folders with given names and moves them to the Recycle Bin.
+Finds ZIP files whose top level contains exactly the listed folders
+and, after confirmation, moves them to the Recycle Bin.
 
-## Files
-- `Find-ZipByFolder.ps1`: searches a path and lists how many matching ZIP files were found, and which ones.
-- `Remove-FoundZip.ps1`: moves them to the Recycle Bin after confirmation.
+## Usage
+1. Edit `$folderPath` and `$folderNames` at the top of the script.
+2. Run `.\Find-ZipByFolder.ps1`
+3. Review the list and type `Y` to move the files to the Recycle Bin.
+
+## Notes
+- The ZIP must contain only the listed folders at the top level.
+- Unreadable ZIP files are skipped with a warning.
 
 ## Requirements
 Windows with PowerShell.
